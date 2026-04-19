@@ -1,0 +1,43 @@
+|--- risk_score_2 <= 0.01
+|   |--- Net_Repayment_Rate <= 0.47
+|   |   |--- decline_txn <= 1.50
+|   |   |   |--- trust_identity <= 1.50
+|   |   |   |   |--- risk_score_3 <= 31.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- risk_score_3 >  31.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- trust_identity >  1.50
+|   |   |   |   |--- Spend_to_Limit_Ratio <= 0.85
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- Spend_to_Limit_Ratio >  0.85
+|   |   |   |   |   |--- class: 1
+|   |   |--- decline_txn >  1.50
+|   |   |   |--- risk_score_7 <= 400.50
+|   |   |   |   |--- Net_Repayment_Rate <= 0.13
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- Net_Repayment_Rate >  0.13
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- risk_score_7 >  400.50
+|   |   |   |   |--- class: 1
+|   |--- Net_Repayment_Rate >  0.47
+|   |   |--- class: 0
+|--- risk_score_2 >  0.01
+|   |--- Net_Repayment_Rate <= 0.58
+|   |   |--- risk_score_3 <= 3.50
+|   |   |   |--- risk_score_1 <= 0.95
+|   |   |   |   |--- class: 0
+|   |   |   |--- risk_score_1 >  0.95
+|   |   |   |   |--- class: 1
+|   |   |--- risk_score_3 >  3.50
+|   |   |   |--- class: 1
+|   |--- Net_Repayment_Rate >  0.58
+|   |   |--- decline_txn <= 2.50
+|   |   |   |--- Spend_to_Limit_Ratio <= 0.55
+|   |   |   |   |--- class: 1
+|   |   |   |--- Spend_to_Limit_Ratio >  0.55
+|   |   |   |   |--- class: 0
+|   |   |--- decline_txn >  2.50
+|   |   |   |--- risk_score_1 <= 1.55
+|   |   |   |   |--- class: 0
+|   |   |   |--- risk_score_1 >  1.55
+|   |   |   |   |--- class: 1
